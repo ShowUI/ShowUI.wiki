@@ -199,7 +199,7 @@ Finally, remember your defaults: set the focus to something so the user doesn't 
 
 There's a lot more possible with ShowUI: we can use gradients for colors, create data templates and styles, and even make chromeless windows, but you have the basics for getting started already.
 
-This first release of ShowUI is still missing some features from both WPK and PowerBoots, but we'll get to them as we progress.  For now we'd like to invite you to come "download the latest release":http://showui.codeplex.com/releases/, and "write up or vote up the features":http://showui.codeplex.com/workitem/list/basic that you want the most in the next version.  Keep an eye on the release page and on the discussions and we'll be cranking out new releases on a monthly basis for now.
+This first release of ShowUI is still missing some features from both WPK and PowerBoots, but we'll get to them as we progress.  For now we'd like to invite you to come [download the latest release](http://showui.codeplex.com/releases/), and [write up or vote up the features](http://showui.codeplex.com/workitem/list/basic) that you want the most in the next version.  Keep an eye on the release page and on the discussions and we'll be cranking out new releases on a monthly basis for now.
 
 I hope you've enjoyed this tour through ShowUI, and will be able to start applying it soon for fun and profit.
 
