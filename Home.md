@@ -16,18 +16,15 @@ Did I hear someone ask *what _is_ WPF?* It was introduced as part of .Net 3.0 (a
 
 ## A simple ShowUI program
 
-![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-01.png)
-<code lang="posh">
-New-Button -Content "Hello World" -Show
-</code>
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-01.png)  
+    New-Button -Content "Hello World" -Show
+
 
 This first example is a little bit more verbose than it needs to be, because the @-Content@ parameter is positional, so the first non-named argument you pass will be used for that. The same is true for the -Children parameter of panels, and in fact, each of the other similar content parameters: Items, Blocks, and Inlines.
 
 Additionally, each control is aliased without the New- verb, so you could just call @Button@ instead of @New-Button@ ... and of course, since our button doesn't do anything, we could just as easily have used a Label, and written:
 
-<code lang="posh">
-Label "Hello World" -Show
-</code>
+    Label "Hello World" -Show  
 
 Note: "Label" is also the name of an executable for labelling drives in Windows, make sure ShowUI is imported before you run that command.
 
@@ -36,7 +33,7 @@ One last point: ShowUI brings a lot of features from WPK to the table, and one y
 
 ## We can put controls in a stack
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-02.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-02.png)
 
 
     Show-UI {  
