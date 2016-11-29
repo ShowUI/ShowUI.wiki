@@ -1,10 +1,10 @@
 Welcome to the ShowUI wiki!
 
-Ok, let's be clear: you've seen this "before":/powerboots-tutorial-walkthrough, and this isn't going to be the last you'll see of it, because we've got much more in store in "ShowUI":http://showui.codeplex.com, but for the first release of ShowUI, it's obviously time to update this simple walkthrough of building simple user interfaces in PowerShell!
+Ok, let's be clear: you've seen this [before](/powerboots-tutorial-walkthrough), and this isn't going to be the last you'll see of it, because we've got much more in store in [ShowUI](http://showui.codeplex.com), but for the first release of ShowUI, it's obviously time to update this simple walkthrough of building simple user interfaces in PowerShell!
 
 ## An introduction to ShowUI
 
-ShowUI is the next generation PowerShell module for building user interfaces in script. It's the merger of my previous PowerShell UI project (called PowerBoots) with one by James Brundage, former Microsoft PowerShell team member and founder of "Start-Automating":http://start-automating.com (called WPK) which shipped in the Windows 7 resource kit.
+ShowUI is the next generation PowerShell module for building user interfaces in script. It's the merger of my previous PowerShell UI project (called PowerBoots) with one by James Brundage, former Microsoft PowerShell team member and founder of [Start-Automating](http://start-automating.com) (called WPK) which shipped in the Windows 7 resource kit.
 
 ### If you want to follow along, you need to:
 
