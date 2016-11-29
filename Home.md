@@ -35,7 +35,6 @@ One last point: ShowUI brings a lot of features from WPK to the table, and one y
 
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-02.png)
 
-
     Show-UI {  
         StackPanel {  
             Button "A bed of clams"  
@@ -49,18 +48,18 @@ StackPanels are awesome. So are WrapPanels. Try that code with a WrapPanel inste
 
 ## Ok, lets see some formatting
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-03.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-03.png)  
 
 To scoot the buttons out from the edge we can use margins or padding: margins go on the outside of containers, padding goes on the inside. We can also specify the FontFamily, FontSize, FontWeight, and FontStyle, as well as Foreground and Background colors ... 
 
-    Show-UI {
-        StackPanel -Margin 5 -Background Pink {
-            Button -Margin 2 "A bed of clams" -FontFamily Consolas -FontSize 24 -FontWeight Bold
-            Button -Margin 2 "A coalition of cheetas" -FontFamily Arial -FontSize 20 -FontStyle Italic
-            Button -Margin 2 "A gulp of swallows" -FontFamily 'Segoe UI' -FontSize 18 -Foreground Crimson
-        }
-    }
-</code>
+    Show-UI {  
+        StackPanel -Margin 5 -Background Pink {  
+            Button -Margin 2 "A bed of clams" -FontFamily Consolas -FontSize 24 -FontWeight Bold  
+            Button -Margin 2 "A coalition of cheetas" -FontFamily Arial -FontSize 20 -FontStyle Italic  
+            Button -Margin 2 "A gulp of swallows" -FontFamily 'Segoe UI' -FontSize 18 -Foreground Crimson  
+        }  
+    }  
+
 
 So you see, the pink background is on the StackPanel, which has a (default, white) margin around it.  If you wanted the whole background of the window to be pink, you would need to set the background of the Window instead of the StackPanel.
 
@@ -69,51 +68,51 @@ So you see, the pink background is on the StackPanel, which has a (default, whit
 
 ShowUI doesn't need to create a full set of typography-specific top-level elements the way Shoes does, because we are based on WPF, which has a far more powerful typography system available than any we've used previously. So, with WPF we start by selecting a control based on how much text you want to put in it, and how much formatting you want to apply: Label and TextBox are the simplest, TextBlock supports limited text formattings, and FlowDocumentViewer or RichTextBox support full rich content. And of course, Hyperlink supports clicking ;) 
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-07.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-07.png)  
 
 For the typography elements, the content model changes a little bit.  There are basically two types of typographical elements: Inline and Block elements (where inline elements can't contain block elements). In fact, he "TextBlock Content Model":http://msdn.microsoft.com/en-us/library/bb613554.aspx is similar to that of an inline element. It is actually a type-restricted "Items" container.  Instead of being able to have _anything_ as content, it can only contain "Inline":http://msdn.microsoft.com/en-us/library/system.windows.documents.inline.aspx flow content elements such as <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.anchoredblock.aspx">AnchoredBlock</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.bold.aspx">Bold</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.hyperlink.aspx">Hyperlink</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.inlineuicontainer.aspx">InlineUIContainer</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.italic.aspx">Italic</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.linebreak.aspx">LineBreak</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.run.aspx">Run</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.span.aspx">Span</a>, and <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.underline.aspx">Underline</a>, and it will create a run automatically if you just put a text string in it. 
  
-<code lang="posh">
-Show-UI {
-   StackPanel -Margin 10 -Children {
-      TextBlock "A Question" -FontSize 42 -FontWeight Bold -Foreground "#FF0088" 
-      TextBlock -FontSize 24 -Inlines {
-         Bold "Q. "
-         "Are you starting to dig "
-         Hyperlink "ShowUI?" -NavigateUri http://huddledmasses.org/tag/showui/ `
-                                 -On_RequestNavigate { [Diagnostics.Process]::Start( $this.NavigateUri.ToString() ) }
-      }
-      TextBlock -FontSize 16 -Inlines {
-         Span -FontSize 24 -FontWeight Bold -Inlines "A. "
-         "Leave me alone, I'm hacking here!"
-      }
-}
-}
-</code>
+    
+    Show-UI {  
+       StackPanel -Margin 10 -Children {  
+          TextBlock "A Question" -FontSize 42 -FontWeight Bold -Foreground "#FF0088"   
+          TextBlock -FontSize 24 -Inlines {  
+             Bold "Q. "  
+             "Are you starting to dig "  
+             Hyperlink "ShowUI?" -NavigateUri http://huddledmasses.org/tag/showui/ `  
+                                     -On_RequestNavigate { [Diagnostics.Process]::Start( $this.NavigateUri.ToString() ) }  
+          }  
+          TextBlock -FontSize 16 -Inlines {  
+             Span -FontSize 24 -FontWeight Bold -Inlines "A. "  
+             "Leave me alone, I'm hacking here!"  
+          }  
+    } 
+    }  
 
-Note: If you want support for the full "document model":http://msdn.microsoft.com/en-us/library/aa970909.aspx (which allows Paragraphs and Lists), you need to use a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentreader.aspx">FlowDocumentReader</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentpageviewer.aspx">FlowDocumentPageViewer</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.richtextbox.aspx">RichTextBox</a>, or a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentscrollviewer.aspx">FlowDocumentScrollViewer</a> ... there's lots more information about those "on msdn":http://msdn.microsoft.com/en-us/library/aa970909.aspx.
+
+Note: If you want support for the full [document model](http://msdn.microsoft.com/en-us/library/aa970909.aspx) (which allows Paragraphs and Lists), you need to use a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentreader.aspx">FlowDocumentReader</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentpageviewer.aspx">FlowDocumentPageViewer</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.richtextbox.aspx">RichTextBox</a>, or a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentscrollviewer.aspx">FlowDocumentScrollViewer</a> ... there's lots more information about those "on msdn":http://msdn.microsoft.com/en-us/library/aa970909.aspx.
 
 ## Time for some artwork
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-04.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-04.png)
 
-<code lang="posh">
-Ellipse -Width 60 -Height 80 -Margin "20,10,60,20" -Fill Black -Show
-</code>
+
+    Ellipse -Width 60 -Height 80 -Margin "20,10,60,20" -Fill Black -Show  
+
 
 In WPF, everything always starts out white, and you must position things based on the container. You can see that the Margin can be specified as a single value as in the previous example, or as separate values for Left, Top, Right, Bottom.  Oddly, to satisfy PowerShell's type-casting, you have to quote them so they're a single comma-separated string, instead of four separate values.
 
 ## Some more advanced drawing
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-05.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-05.png)
 
-<code lang="posh">
-Canvas -Height 100 -Width 100 -Children {
-   Rectangle -Margin "10,10,0,0" -Width 45 -Height 45 -Stroke "#689945" -StrokeThickness 2 -Fill "#336699"
-   Polygon -Stroke Pink -StrokeThickness 2 -Fill DarkRed -Points "10,60", "50,60", "50,50", "65,65",
-                                                               "50,80", "50,70", "10,70", "10,60" 
-} -Show
-</code>
+
+    Canvas -Height 100 -Width 100 -Children {  
+       Rectangle -Margin "10,10,0,0" -Width 45 -Height 45 -Stroke "#689945" -StrokeThickness 2 -Fill "#336699"  
+       Polygon -Stroke Pink -StrokeThickness 2 -Fill DarkRed -Points "10,60", "50,60", "50,50", "65,65",  
+                                                                   "50,80", "50,70", "10,70", "10,60"   
+    } -Show  
+
 
 When you want to start getting clever and overlapping things, you need to use a Canvas container. The Canvas can contain multiple items which are all absolutely positioned, but unlike most other containers, it doesn't automatically expand to contain it's children, so you typically have to set it's size.
 
@@ -125,11 +124,11 @@ There are other more advanced shapes available in external libraries, and we can
 
 ### We can even get images straight off the web
 
-<code lang="posh">
-   Image -Source http://huddledmasses.org/images/PowerBoots/IMG_3298.jpg -MaxWidth 400 -AsJob
-</code>
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-06.png!
+    Image -Source http://huddledmasses.org/images/PowerBoots/IMG_3298.jpg -MaxWidth 400 -AsJob  
+
+
+[](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-06.png)
 
 WPF loads the image on a background thread, and caches it in memory, so the window will show up and be responsive while you're waiting for the image, and because we've specified @-AsJob@, you can actually continue using PowerShell while the image loads. Note: it will load much faster the second time you run that script. ;)
 
@@ -137,17 +136,17 @@ WPF loads the image on a background thread, and caches it in memory, so the wind
 
 If you were paying attention to the typography example, you'll have noticed that we introduced event handling without making a big fuss about it. Event handlers in PowerBoots are specified in much the same way that Properties are, except that their parameter names always start with "On_" and they take a script block.  The Hyperlink element in a WPF window doesn't automatically open a browser (because you can use it to change "pages" in a WPF application), so to make simple web links work, you have to handle the "RequestNavigate" event as shown above.
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-08.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-08.png)
 
-<code lang="posh">
-WrapPanel -ControlName 'Click Counter' {
-    Button "Push Me" -On_Click {
-        ${Click Counter}.Tag = ${Click Counter}.Tag + 1
-        $CountLabel.Content = "You clicked the button $(${Click Counter}.Tag) times!"
-    }
-    Label "Nothing pushed so far" -Name CountLabel
-} -Show
-</code>
+
+    WrapPanel -ControlName 'Click Counter' {  
+        Button "Push Me" -On_Click {  
+            ${Click Counter}.Tag = ${Click Counter}.Tag + 1  
+            $CountLabel.Content = "You clicked the button $(${Click Counter}.Tag) times!"  
+        }  
+        Label "Nothing pushed so far" -Name CountLabel  
+    } -Show  
+
 
 In order to update your user interface when an event triggers, you'll need to have variables that point at the control(s) you want to affect.  In ShowUI event handlers, you get a @$this@ variable which points at the object that caused the event, a @$_@ variable which is the event arguments, and a @$window@ variable for the top-level window ... you also get variables for each named control in your window.  
 
@@ -157,36 +156,35 @@ WPF Elements all have a @Tag@ property which can be used to store any object, so
 
 There are helper functions in ShowUI for working with that output value: @Set-UIValue@ and @Get-UIValue@, and Get-UIValue is particularly helpful because if the control it's called on has no value, it collects the values of all the child controls, so you can use it to output a whole form at once:
 
-!(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-09.png!
+![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-09.png)
 
 I've made this example more complicated than it needed to be to demonstrate some best practices.  We could have made it much simpler by using a UniformGrid control instead of a GridControl, thus avoiding needing to set the -Row and -Column special parameters, but I wanted to show those to you anyway, and the form looks a lot better when the two columns can have different sizes:
 
-<code lang="posh">
-Grid -ControlName 'Your Information' -Columns Auto,* -Rows 7 -MinHeight 200 -MinWidth 250 {
-    Label "First Name"
-    New-TextBox -Name First -Column 1
-    
-    Label "Last Name" -Row 1 
-    New-TextBox -Name Last -Row 1 -Column 1
 
-    Label "Address" -Row 2
-    New-TextBox -Name Address -Row 2 -Column 1
-
-    Label "City" -Row 3 
-    New-TextBox -Name City -Row 3 -Column 1
-
-    Label "State" -Row 4
-    New-TextBox -Name State -Row 4 -Column 1
-
-    Label "Zip" -Row 5 
-    New-TextBox -Name Zip -Row 5 -Column 1
-
-    
-    New-Button "OK" -IsDefault -On_Click {
-        Get-ParentControl | Set-UIValue -PassThru | Close-Control
-    } -Row 6 -Column 1
-} -Show -On_Loaded { $First.Focus() }
-</code>
+    Grid -ControlName 'Your Information' -Columns Auto,* -Rows 7 -MinHeight 200 -MinWidth 250 {  
+        Label "First Name"  
+        New-TextBox -Name First -Column 1  
+      
+        Label "Last Name" -Row 1  
+        New-TextBox -Name Last -Row 1 -Column 1  
+      
+        Label "Address" -Row 2  
+        New-TextBox -Name Address -Row 2 -Column 1  
+      
+        Label "City" -Row 3  
+        New-TextBox -Name City -Row 3 -Column 1  
+      
+        Label "State" -Row 4  
+        New-TextBox -Name State -Row 4 -Column 1  
+      
+        Label "Zip" -Row 5  
+        New-TextBox -Name Zip -Row 5 -Column 1  
+      
+      
+        New-Button "OK" -IsDefault -On_Click {  
+            Get-ParentControl | Set-UIValue -PassThru | Close-Control  
+        } -Row 6 -Column 1  
+    } -Show -On_Loaded { $First.Focus() }  
 
 
 You'll notice how easily I specified the width of the columns, but the COUNT of the rows in the Grid panel. If you provide an array of values, they're converted to GridLengths, but if you provide just one, it's treated as the count. You can make grid columnds and rows AUTOmatically size to their contents, and you can make them * width to make them take up any extra space.  You can even split the extra space by setting * on more than one column (and specify the proportion by using numbers, like: 1*, 2*).
