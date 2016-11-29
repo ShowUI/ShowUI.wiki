@@ -8,7 +8,7 @@ ShowUI is the next generation PowerShell module for building user interfaces in 
 
 ### If you want to follow along, you need to:
 
-1. Get a copy of the "ShowUI Module":http://showui.codeplex.com/releases/ from CodePlex 
+1. Get a copy of the [ShowUI Module](http://showui.codeplex.com/releases/) from CodePlex 
 2. Install it by putting the "ShowUI" folder in one of your "Modules" folders (list them by typing @$Env:PSMODULEPATH@ in PowerShell v2, and feel free to create the one you want if it doesn't exist). You should end up with something like @C:\Users\Jaykul\Documents\WindowsPowerShell\Modules\ShowUI\ShowUI.psm1@
 3. Run PowerShell ISE, or use PowerShell.exe with the -STA switch (the best way to do this is to add it to the shortcut you use to launch PowerShell: open the properties dialog, and on the Shortcut tab, add " -STA" to the Target)<sup class="footnote"><a href="#fn1">1</a></sup>.
 
