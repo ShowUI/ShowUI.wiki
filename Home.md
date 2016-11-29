@@ -16,7 +16,7 @@ Did I hear someone ask *what _is_ WPF?* It was introduced as part of .Net 3.0 (a
 
 ## A simple ShowUI program
 
-![](http://huddledmasses.org/images/ShowUI/ShowUI-01.png)
+![](https://github.com/ShowUI/ShowUI/tree/dev/Documentation/images/ShowUI-01.png)
 <code lang="posh">
 New-Button -Content "Hello World" -Show
 </code>
