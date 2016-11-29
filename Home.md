@@ -39,15 +39,15 @@ One last point: ShowUI brings a lot of features from WPK to the table, and one y
 
 !(float-right-block)http://huddledmasses.org/images/ShowUI/ShowUI-02.png!
 
-<code lang="posh">
-Show-UI {
-    StackPanel {
-        Button "A bed of clams"
-        Button "A coalition of cheetas"
-        Button "A gulp of swallows"
-    }
-}
-</code>
+
+    Show-UI {  
+        StackPanel {  
+            Button "A bed of clams"  
+            Button "A coalition of cheetas"  
+            Button "A gulp of swallows"  
+        }  
+    }  
+
 
 StackPanels are awesome. So are WrapPanels. Try that code with a WrapPanel instead of a StackPanel and see what the difference is (hint: try resizing the window). Actually, try it with a UniformGrid too. WPF has several other panel containers too: Grid, ToolBarPanel, TabPanel, DockPanel, Canvas ... we'll talk about some more of those later.
 
