@@ -17,14 +17,14 @@ Did I hear someone ask *what _is_ WPF?* It was introduced as part of .Net 3.0 (a
 ## A simple ShowUI program
 
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-01.png)  
-    New-Button -Content "Hello World" -Show
+    New-Button -Content "Hello World" -ShowUI
 
 
 This first example is a little bit more verbose than it needs to be, because the @-Content@ parameter is positional, so the first non-named argument you pass will be used for that. The same is true for the -Children parameter of panels, and in fact, each of the other similar content parameters: Items, Blocks, and Inlines.
 
 Additionally, each control is aliased without the New- verb, so you could just call @Button@ instead of @New-Button@ ... and of course, since our button doesn't do anything, we could just as easily have used a Label, and written:
 
-    Label "Hello World" -Show  
+    Label "Hello World" -ShowUI
 
 Note: "Label" is also the name of an executable for labelling drives in Windows, make sure ShowUI is imported before you run that command.
 
@@ -35,13 +35,13 @@ One last point: ShowUI brings a lot of features from WPK to the table, and one y
 
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-02.png)
 
-    Show-UI {  
-        StackPanel {  
-            Button "A bed of clams"  
-            Button "A coalition of cheetas"  
-            Button "A gulp of swallows"  
-        }  
-    }  
+    Show-UI {
+        StackPanel {
+            Button "A bed of clams"
+            Button "A coalition of cheetas"
+            Button "A gulp of swallows"
+        }
+    }
 
 
 StackPanels are awesome. So are WrapPanels. Try that code with a WrapPanel instead of a StackPanel and see what the difference is (hint: try resizing the window). Actually, try it with a UniformGrid too. WPF has several other panel containers too: Grid, ToolBarPanel, TabPanel, DockPanel, Canvas ... we'll talk about some more of those later.
@@ -52,13 +52,13 @@ StackPanels are awesome. So are WrapPanels. Try that code with a WrapPanel inste
 
 To scoot the buttons out from the edge we can use margins or padding: margins go on the outside of containers, padding goes on the inside. We can also specify the FontFamily, FontSize, FontWeight, and FontStyle, as well as Foreground and Background colors ... 
 
-    Show-UI {  
-        StackPanel -Margin 5 -Background Pink {  
-            Button -Margin 2 "A bed of clams" -FontFamily Consolas -FontSize 24 -FontWeight Bold  
-            Button -Margin 2 "A coalition of cheetas" -FontFamily Arial -FontSize 20 -FontStyle Italic  
-            Button -Margin 2 "A gulp of swallows" -FontFamily 'Segoe UI' -FontSize 18 -Foreground Crimson  
-        }  
-    }  
+    Show-UI {
+        StackPanel -Margin 5 -Background Pink {
+            Button -Margin 2 "A bed of clams" -FontFamily Consolas -FontSize 24 -FontWeight Bold
+            Button -Margin 2 "A coalition of cheetas" -FontFamily Arial -FontSize 20 -FontStyle Italic
+            Button -Margin 2 "A gulp of swallows" -FontFamily 'Segoe UI' -FontSize 18 -Foreground Crimson
+        }
+    }
 
 
 So you see, the pink background is on the StackPanel, which has a (default, white) margin around it.  If you wanted the whole background of the window to be pink, you would need to set the background of the Window instead of the StackPanel.
@@ -73,21 +73,21 @@ ShowUI doesn't need to create a full set of typography-specific top-level elemen
 For the typography elements, the content model changes a little bit.  There are basically two types of typographical elements: Inline and Block elements (where inline elements can't contain block elements). In fact, he "TextBlock Content Model":http://msdn.microsoft.com/en-us/library/bb613554.aspx is similar to that of an inline element. It is actually a type-restricted "Items" container.  Instead of being able to have _anything_ as content, it can only contain "Inline":http://msdn.microsoft.com/en-us/library/system.windows.documents.inline.aspx flow content elements such as <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.anchoredblock.aspx">AnchoredBlock</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.bold.aspx">Bold</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.hyperlink.aspx">Hyperlink</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.inlineuicontainer.aspx">InlineUIContainer</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.italic.aspx">Italic</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.linebreak.aspx">LineBreak</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.run.aspx">Run</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.span.aspx">Span</a>, and <a href="http://msdn.microsoft.com/en-us/library/system.windows.documents.underline.aspx">Underline</a>, and it will create a run automatically if you just put a text string in it. 
  
     
-    Show-UI {  
-       StackPanel -Margin 10 -Children {  
-          TextBlock "A Question" -FontSize 42 -FontWeight Bold -Foreground "#FF0088"   
-          TextBlock -FontSize 24 -Inlines {  
-             Bold "Q. "  
-             "Are you starting to dig "  
-             Hyperlink "ShowUI?" -NavigateUri http://huddledmasses.org/tag/showui/ `  
-                                     -On_RequestNavigate { [Diagnostics.Process]::Start( $this.NavigateUri.ToString() ) }  
-          }  
-          TextBlock -FontSize 16 -Inlines {  
-             Span -FontSize 24 -FontWeight Bold -Inlines "A. "  
-             "Leave me alone, I'm hacking here!"  
-          }  
-    } 
-    }  
+    Show-UI {
+        StackPanel -Margin 10 -Children {
+            TextBlock "A Question" -FontSize 42 -FontWeight Bold -Foreground "#FF0088"
+            TextBlock -FontSize 24 -Inlines {
+                Bold "Q. "
+                "Are you starting to dig "
+                Hyperlink "ShowUI?" -NavigateUri http://huddledmasses.org/tag/showui/ `
+                                    -On_RequestNavigate { [Diagnostics.Process]::Start( $this.NavigateUri.ToString() ) }
+            }
+            TextBlock -FontSize 16 -Inlines {
+                Span -FontSize 24 -FontWeight Bold -Inlines "A. "
+                "Leave me alone, I'm hacking here!"
+            }
+        }
+    }
 
 
 Note: If you want support for the full [document model](http://msdn.microsoft.com/en-us/library/aa970909.aspx) (which allows Paragraphs and Lists), you need to use a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentreader.aspx">FlowDocumentReader</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentpageviewer.aspx">FlowDocumentPageViewer</a>, <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.richtextbox.aspx">RichTextBox</a>, or a <a href="http://msdn.microsoft.com/en-us/library/system.windows.controls.flowdocumentscrollviewer.aspx">FlowDocumentScrollViewer</a> ... there's lots more information about those "on msdn":http://msdn.microsoft.com/en-us/library/aa970909.aspx.
@@ -97,7 +97,7 @@ Note: If you want support for the full [document model](http://msdn.microsoft.co
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-04.png)
 
 
-    Ellipse -Width 60 -Height 80 -Margin "20,10,60,20" -Fill Black -Show  
+    Ellipse -Width 60 -Height 80 -Margin "20,10,60,20" -Fill Black -ShowUI
 
 
 In WPF, everything always starts out white, and you must position things based on the container. You can see that the Margin can be specified as a single value as in the previous example, or as separate values for Left, Top, Right, Bottom.  Oddly, to satisfy PowerShell's type-casting, you have to quote them so they're a single comma-separated string, instead of four separate values.
@@ -107,11 +107,11 @@ In WPF, everything always starts out white, and you must position things based o
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-05.png)
 
 
-    Canvas -Height 100 -Width 100 -Children {  
-       Rectangle -Margin "10,10,0,0" -Width 45 -Height 45 -Stroke "#689945" -StrokeThickness 2 -Fill "#336699"  
-       Polygon -Stroke Pink -StrokeThickness 2 -Fill DarkRed -Points "10,60", "50,60", "50,50", "65,65",  
-                                                                   "50,80", "50,70", "10,70", "10,60"   
-    } -Show  
+    Canvas -Height 100 -Width 100 -Children {
+       Rectangle -Margin "10,10,0,0" -Width 45 -Height 45 -Stroke "#689945" -StrokeThickness 2 -Fill "#336699"
+       Polygon -Stroke Pink -StrokeThickness 2 -Fill DarkRed -Points "10,60", "50,60", "50,50", "65,65",
+                                                                     "50,80", "50,70", "10,70", "10,60"
+    } -ShowUI
 
 
 When you want to start getting clever and overlapping things, you need to use a Canvas container. The Canvas can contain multiple items which are all absolutely positioned, but unlike most other containers, it doesn't automatically expand to contain it's children, so you typically have to set it's size.
@@ -139,13 +139,13 @@ If you were paying attention to the typography example, you'll have noticed that
 ![](https://github.com/ShowUI/ShowUI/blob/dev/Documentation/images/ShowUI-08.png)
 
 
-    WrapPanel -ControlName 'Click Counter' {  
-        Button "Push Me" -On_Click {  
-            ${Click Counter}.Tag = ${Click Counter}.Tag + 1  
-            $CountLabel.Content = "You clicked the button $(${Click Counter}.Tag) times!"  
-        }  
-        Label "Nothing pushed so far" -Name CountLabel  
-    } -Show  
+    WrapPanel -Name "ClickCounter" {
+        Button "Push Me" -On_Click {
+            $ClickCounter.Tag = $ClickCounter.Tag + 1
+            $CountLabel.Content = "You clicked the button $($ClickCounter.Tag) times!"
+        }
+        Label "Nothing pushed so far" -Name CountLabel
+    } -ShowUI
 
 
 In order to update your user interface when an event triggers, you'll need to have variables that point at the control(s) you want to affect.  In ShowUI event handlers, you get a @$this@ variable which points at the object that caused the event, a @$_@ variable which is the event arguments, and a @$window@ variable for the top-level window ... you also get variables for each named control in your window.  
@@ -161,30 +161,29 @@ There are helper functions in ShowUI for working with that output value: @Set-UI
 I've made this example more complicated than it needed to be to demonstrate some best practices.  We could have made it much simpler by using a UniformGrid control instead of a GridControl, thus avoiding needing to set the -Row and -Column special parameters, but I wanted to show those to you anyway, and the form looks a lot better when the two columns can have different sizes:
 
 
-    Grid -ControlName 'Your Information' -Columns Auto,* -Rows 7 -MinHeight 200 -MinWidth 250 {  
-        Label "First Name"  
-        New-TextBox -Name First -Column 1  
+    Grid -ControlName "Your Information" -Columns Auto,* -Rows 7 -MinHeight 200 -MinWidth 250 {
+        Label "First Name"
+        New-TextBox -Name First -Column 1
       
-        Label "Last Name" -Row 1  
-        New-TextBox -Name Last -Row 1 -Column 1  
+        Label "Last Name" -Row 1
+        New-TextBox -Name Last -Row 1 -Column 1
       
-        Label "Address" -Row 2  
-        New-TextBox -Name Address -Row 2 -Column 1  
+        Label "Address" -Row 2
+        New-TextBox -Name Address -Row 2 -Column 1
       
-        Label "City" -Row 3  
-        New-TextBox -Name City -Row 3 -Column 1  
+        Label "City" -Row 3
+        New-TextBox -Name City -Row 3 -Column 1
       
-        Label "State" -Row 4  
-        New-TextBox -Name State -Row 4 -Column 1  
+        Label "State" -Row 4
+        New-TextBox -Name State -Row 4 -Column 1
       
-        Label "Zip" -Row 5  
-        New-TextBox -Name Zip -Row 5 -Column 1  
+        Label "Zip" -Row 5
+        New-TextBox -Name Zip -Row 5 -Column 1
       
-      
-        New-Button "OK" -IsDefault -On_Click {  
-            Get-ParentControl | Set-UIValue -PassThru | Close-Control  
-        } -Row 6 -Column 1  
-    } -Show -On_Loaded { $First.Focus() }  
+        New-Button "OK" -IsDefault -On_Click {
+            Get-ParentControl | Set-UIValue -PassThru | Close-Control
+        } -Row 6 -Column 1
+    } -ShowUI -On_Loaded { $First.Focus() }
 
 
 You'll notice how easily I specified the width of the columns, but the COUNT of the rows in the Grid panel. If you provide an array of values, they're converted to GridLengths, but if you provide just one, it's treated as the count. You can make grid columnds and rows AUTOmatically size to their contents, and you can make them * width to make them take up any extra space.  You can even split the extra space by setting * on more than one column (and specify the proportion by using numbers, like: 1*, 2*).
